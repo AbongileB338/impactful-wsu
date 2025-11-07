@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Impactful WSU — IRP Sustainability & SDGs</title>
+
+<style>
+  :root{
+    --brand:#d3d02b; --ink:#1f1f1f; --bg:#ffffff; --muted:#6b7280;
+    --line:#e5e7eb; --soft:#f7f7fa; --focus:#1a73e8;
+    --radius:14px; --shadow:0 8px 30px rgba(0,0,0,.08); --max:1200px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible,input:focus-visible{
+    outline:3px solid var(--focus);outline-offset:3px;border-radius:10px
+  }
+  .container{max-width:var(--max);margin:auto;padding:0 16px}
+
+  /* ===== utility bar ===== */
+  .utility{background:#222;color:#fff}
+  .utility .row{min-height:40px;display:flex;gap:18px;align-items:center;justify-content:flex-end}
+  .utility a{font-size:14px;padding:8px 6px;border-radius:8px;opacity:.9;transition:opacity .15s, background .15s}
+  .utility a:hover{opacity:1;background:rgba(255,255,255,.12)}
+
+  /* ===== header ===== */
+  header.header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+  header .row{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;min-height:78px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo-box{width:46px;height:46px;border-radius:10px;background:var(--brand);display:grid;place-items:center;
+    color:#fff;font-weight:800;letter-spacing:.4px;box-shadow:var(--shadow)}
+  .brand .titles{line-height:1.1}
+  .brand .wsu{font-weight:800}
+  .brand .unit{display:block;color:var(--muted);font-size:12px;font-weight:600}
+
+  nav.primary{display:flex;justify-content:center}
+  .menu{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .menu a{padding:10px 12px;border-radius:12px;font-weight:700;transition:background .15s, transform .06s}
+  .menu a:hover{background:var(--soft)}
+  .menu a.active{background:var(--brand);color:#fff}
+
+  /* search + hamburger */
+  .actions{display:flex;align-items:center;gap:10px}
+  .search{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:999px;padding:8px 12px;min-width:260px}
+  .search .icon{width:18px;height:18px}
+  .search input{border:none;background:transparent;outline:none;width:100%;font-size:14px}
+  .btn{border:none;background:var(--brand);color:#111;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer}
+
+  /* ===== drawer ===== */
+  .hamburger{display:none;background:transparent;border:none}
+  .hamburger span{display:block;width:22px;height:2px;background:#333;border-radius:2px;margin:5px 0}
+  .drawer{position:fixed;inset:0 0 0 auto;width:min(92vw,360px);background:#fff;transform:translateX(100%);
+    transition:transform .25s;box-shadow:-24px 0 60px rgba(0,0,0,.25);z-index:70}
+  .drawer.open{transform:none}
+  .drawer header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+  .drawer .links{display:flex;flex-direction:column;padding:8px}
+  .drawer .links a{padding:12px 14px;border-radius:10px}
+  .drawer .links a:hover{background:var(--soft)}
+
+  /* ===== breadcrumb + hero ===== */
+  .breadcrumb{background:#fff;border-bottom:1px solid var(--line);font-size:14px}
+  .breadcrumb .row{min-height:44px;display:flex;align-items:center;gap:6px}
+  .breadcrumb a{color:#444}
+  .breadcrumb a:hover{text-decoration:underline}
+
+  .hero{background:#4c4c51;color:#fff;padding:70px 0 96px}
+  .hero .kicker{display:block;font-size:14px;opacity:.9;margin-bottom:8px}
+  .hero h1{margin:0;font-size:clamp(28px,5vw,54px);font-weight:900}
+  .hero .sub{margin-top:8px;max-width:70ch;opacity:.95}
+  .badge{display:inline-block;margin-top:12px;background:#fff;color:#111;border-radius:999px;padding:6px 12px;font-weight:800}
+
+  /* ===== main sections ===== */
+  main{padding:32px 0 140px}
+  .section{padding:28px 0;border-bottom:1px solid var(--line)}
+  .section h2{margin:0 0 8px}
+  .muted{color:#4b5563}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+  .card p{margin:8px 0 0;color:#4b5563}
+
+  /* ===== SDG flip grid ===== */
+  .sdg-flip-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .sdg-card{perspective:1000px;height:158px}
+  .sdg-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s}
+  .sdg-card[aria-pressed="true"] .sdg-inner{transform:rotateY(180deg)}
+  .sdg-face{position:absolute;inset:0;border:1px solid var(--line);border-radius:12px;display:grid;grid-template-rows:auto 1fr;backface-visibility:hidden;overflow:hidden}
+  .sdg-front{color:#fff;align-items:center;justify-items:center;padding:10px}
+  .sdg-front .num{font-size:32px;font-weight:900;line-height:1;margin-top:6px}
+  .sdg-front .title{font-weight:900;text-align:center}
+  .sdg-front svg{width:52px;height:52px}
+  .sdg-back{background:#fff;transform:rotateY(180deg);padding:12px}
+  .sdg-back h4{margin:4px 0 6px}
+  .sdg-back p{margin:0 0 10px;color:#4b5563;font-size:14px}
+  .sdg-back .back-actions{display:flex;gap:8px}
+  .chip{display:inline-block;background:var(--soft);border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer}
+  .chip:hover{background:#eef2ff}
+
+  /* story feed */
+  .feed{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feed .story{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+  .tag{display:inline-block;margin:4px 4px 0 0;padding:4px 8px;border-radius:999px;background:var(--soft);font-size:12px}
+  .empty{padding:18px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:#666}
+
+  /* bottom windows + footer */
+  .bottom-windows{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+    box-shadow:0 -10px 30px rgba(0,0,0,.06);z-index:40}
+  .bottom-windows .row{max-width:var(--max);margin:auto;padding:12px 16px;display:grid;gap:12px;
+    grid-template-columns:repeat(3,1fr)}
+  .win{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--soft)}
+  .win h3{margin:0 0 6px}
+  .win p{margin:0;color:#4b5563}
+
+  footer{background:#101012;color:#e5e7eb;margin-top:40px}
+  footer .top{padding:36px 0;border-top:1px solid #2b2b31}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:18px}
+  .foot-brand{display:flex;align-items:flex-start;gap:12px}
+  .foot-logo{width:44px;height:44px;border-radius:10px;background:var(--brand);display:grid;place-items:center;font-weight:800}
+  footer h4{margin:0 0 10px}
+  footer a{color:#cbd5e1}
+  footer a:hover{color:#fff;text-decoration:underline}
+  footer .bottom{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:14px;color:#a1a1aa}
+
+  /* ===== responsive ===== */
+  @media (max-width: 1100px){ .sdg-flip-grid{grid-template-columns:repeat(4,1fr)} }
+  @media (max-width: 980px){
+    nav.primary{display:none}
+    .hamburger{display:block}
+    .search{min-width:180px}
+    .cards,.feed{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .bottom-windows .row{grid-template-columns:1fr}
+  }
+  @media (max-width: 600px){
+    .cards,.feed{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .sdg-card{height:172px}
+  }
+
+  /* accessibility helpers */
+  .skip{position:absolute;left:-9999px;top:auto}
+  .skip:focus{left:12px;top:12px;background:#fff;border:2px solid var(--focus);padding:10px 12px;border-radius:10px;z-index:999}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- utility tabs -->
+<div class="utility">
+  <div class="container">
+    <div class="row" aria-label="Top utility links">
+      <a href="#" title="Sustainability & Resilience 2030">Sustainability & Resilience 2030</a>
+      <a href="#" title="Sustainable Development Goals">Sustainable Development Goals</a>
+    </div>
+  </div>
+</div>
+
+<!-- header -->
+<header class="header" role="banner">
+  <div class="container">
+    <div class="row">
+      <div class="brand">
+        <div class="logo-box" aria-hidden="true">WSU</div>
+        <div class="titles">
+          <div class="wsu">Walter Sisulu University</div>
+          <span class="unit">Institutional Research & Planning</span>
+        </div>
+      </div>
+
+      <nav class="primary" aria-label="Primary">
+        <div class="menu">
+          <a href="#" class="active">Impactful WSU</a>
+          <a href="#sdgs">SDGs</a>
+          <a href="#projects">Projects</a>
+          <a href="#reports">Reports</a>
+          <a href="#involved">Get Involved</a>
+        </div>
+      </nav>
+
+      <div class="actions">
+        <button class="hamburger" aria-label="Open menu" aria-controls="mobile-drawer" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <label class="search" aria-label="Search the IRP site">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 21l-4.3-4.3m1.3-4.2a7 7 0 11-14 0 7 7 0 0114 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input type="search" placeholder="Search IRP Sustainability…" />
+        </label>
+        <button class="btn">Search</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- drawer -->
+<aside id="mobile-drawer" class="drawer" aria-hidden="true" aria-label="Mobile menu">
+  <header>
+    <strong>Menu</strong>
+    <button id="close-drawer" class="btn" style="padding:6px 10px;border-radius:10px;background:#eee;color:#111">Close</button>
+  </header>
+  <nav class="links" aria-label="Mobile Primary">
+    <a href="#" class="active">Impactful WSU</a>
+    <a href="#sdgs">SDGs</a>
+    <a href="#projects">Projects</a>
+    <a href="#reports">Reports</a>
+    <a href="#involved">Get Involved</a>
+    <hr />
+    <a href="#">Sustainability & Resilience 2030</a>
+    <a href="#">Sustainable Development Goals</a>
+  </nav>
+</aside>
+
+<!-- breadcrumb + hero -->
+<div class="breadcrumb">
+  <div class="container">
+    <div class="row">
+      <a href="#">WSU</a> › <a href="#">IRP</a> › <a href="#">Impactful WSU</a>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="container">
+    <span class="kicker">Institutional Research & Planning</span>
+    <h1>Impactful WSU</h1>
+    <p class="sub">A single destination to see how IRP activities align with the UN Sustainable Development Goals — from surveys and dashboards to planning and quality assurance.</p>
+    <span class="badge" aria-label="THE Impact Rankings">THE Impact Rankings: Top 10 benchmarking</span>
+  </div>
+</section>
+
+<main id="main" class="container">
+  <!-- SDG grid -->
+  <section id="sdgs" class="section">
+    <h2>Explore by SDG</h2>
+    <p class="muted">Click a goal to flip the card. From the back, use “Show items” to filter IRP stories, reports and projects tagged to that SDG.</p>
+    <div id="sdgGrid" class="sdg-flip-grid" role="list" aria-label="SDG flip cards"></div>
+  </section>
+
+  <!-- Featured projects -->
+  <section id="projects" class="section">
+    <h2>Featured Projects</h2>
+    <p class="muted">Showcase IRP sustainability initiatives, targets and impact stats here.</p>
+    <div class="cards">
+      <article class="card">
+        <h3>Undergraduate Experience Survey</h3>
+        <p>Evidence base for academic planning and student success (SDG 4).</p>
+      </article>
+      <article class="card">
+        <h3>Community Health (SDG 3)</h3>
+        <p>Student wellness and access initiatives aligned to SDG 3.</p>
+      </article>
+      <article class="card">
+        <h3>Waste & Recycling</h3>
+        <p>Operational recycling rates and reduction roadmap (SDG 12).</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Reports -->
+  <section id="reports" class="section">
+    <h2>Latest Reports</h2>
+    <ul>
+      <li><a href="#">IRP Sustainability Annual Report 2025</a></li>
+      <li><a href="#">SDGs Progress Dashboard — Q3</a></li>
+      <li><a href="#">Health & Well-Being Survey Highlights</a></li>
+    </ul>
+  </section>
+
+  <!-- Story curation -->
+  <section class="section">
+    <h2>Stories & Newsletters (SDG-Curated)</h2>
+    <p class="muted">These items are tagged to SDGs and to directorates (Quality, IRP, Academic Planning). Use the SDG cards above to filter.</p>
+    <div id="feed" class="feed" role="list"></div>
+    <div id="empty" class="empty" hidden>No stories match the selected SDG yet.</div>
+  </section>
+</main>
+
+<!-- footer -->
+<footer role="contentinfo">
+  <div class="top">
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-brand">
+            <div class="foot-logo" aria-hidden="true">WSU</div>
+            <div>
+              <h4>Walter Sisulu University</h4>
+              <div>Institutional Research & Planning — Sustainability</div>
+            </div>
+          </div>
+          <p style="color:#cbd5e1;margin:12px 0 0;max-width:46ch">
+            Advancing evidence-based decisions for a resilient, sustainable Institutional Research and Planning aligned to the SDGs.
+          </p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <nav>
+            <a href="#sdgs">SDGs</a><br/>
+            <a href="#projects">Projects</a><br/>
+            <a href="#reports">Reports</a>
+          </nav>
+        </div>
+        <div>
+          <h4>Get Involved</h4>
+          <nav>
+            <a href="#involved">Student Clubs</a><br/>
+            <a href="#involved">Volunteer</a><br/>
+            <a href="#involved">Partnerships</a>
+          </nav>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <nav>
+            <a href="mailto:irp@wsu.ac.za">irp@wsu.ac.za</a><br/>
+            <a href="tel:+27">+27 (0)43 xxx xxxx</a><br/>
+            <a href="#">Directions</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="container">
+      <div class="bottom">
+        <div>© 2025 Walter Sisulu University — IRP</div>
+        <div><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Accessibility</a></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // === Drawer ===
+  const hamburger = document.querySelector('.hamburger');
+  const drawer = document.getElementById('mobile-drawer');
+  const closeBtn = document.getElementById('close-drawer');
+  const openDrawer = () => { drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); hamburger.setAttribute('aria-expanded','true'); }
+  const closeDrawer = () => { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); hamburger.setAttribute('aria-expanded','false'); }
+  if(hamburger){ hamburger.addEventListener('click', openDrawer); }
+  if(closeBtn){ closeBtn.addEventListener('click', closeDrawer); }
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeDrawer(); });
+
+  // === SDG DATA (17 goals) ===
+  // Colors follow the official palette; icons are simple inline SVGs (representative, not official).
+  const SDGS = [
+    { n:1,  title:"No Poverty", color:"#E5243B",
+      icon: `<path d="M6 17h12M4 13h16M7 9h3m4 0h3M6 5h12" stroke="currentColor" stroke-width="2" fill="none"/>`,
+      desc:"End poverty in all its forms everywhere — social protection systems, equal rights to resources and services."},
+    { n:2,  title:"Zero Hunger", color:"#DDA63A",
+      icon: `<path d="M12 4c4 4-2 6-2 9 0 3 2 5 2 7 0-2 2-4 2-7 0-3-6-5-2-9z" fill="currentColor"/>`,
+      desc:"End hunger, achieve food security, improve nutrition and promote sustainable agriculture."},
+    { n:3,  title:"Good Health & Well-Being", color:"#4C9F38",
+      icon:`<path d="M4 12h5l1.5-3L13 15l1.5-3H20" stroke="currentColor" stroke-width="2" fill="none"/>`,
+      desc:"Ensure healthy lives and promote well-being for all at all ages, including UHC and prevention."},
+    { n:4,  title:"Quality Education", color:"#C5192D",
+      icon:`<path d="M4 7l8-3 8 3-8 3-8-3zm0 5l8 3 8-3" stroke="currentColor" stroke-width="2" fill="none"/>`,
+      desc:"Ensure inclusive and equitable quality education and promote lifelong learning opportunities for all."},
+    { n:5,  title:"Gender Equality", color:"#FF3A21",
+      icon:`<circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12v8M8 16h8" stroke="currentColor" stroke-width="2"/>`,
+      desc:"Achieve gender equality and empower all women and girls — end discrimination and violence."},
+    { n:6,  title:"Clean Water & Sanitation", color:"#26BDE2",
+      icon:`<path d="M12 4s4 4 4 7a4 4 0 11-8 0c0-3 4-7 4-7z" fill="none" stroke="currentColor" stroke-width="2"/>`,
+      desc:"Ensure availability and sustainable management of water and sanitation for all."},
+    { n:7,  title:"Affordable & Clean Energy", color:"#FCC30B",
+      icon:`<circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" stroke="currentColor" stroke-width="2"/>`,
+      desc:"Ensure access to affordable, reliable, sustainable and modern energy for all."},
+    { n:8,  title:"Decent Work & Economic Growth", color:"#A21942",
+      icon:`<path d="M4 16l4-5 3 3 5-7M4 19h16" stroke="currentColor" stroke-width="2" fill="none"/>`,
+      desc:"Promote sustained, inclusive and sustainable economic growth, productive employment and decent work."},
+    { n:9,  title:"Industry, Innovation & Infrastructure", color:"#FD6925",
+      icon:`<path d="M7 8l5-3 5 3v6l-5 3-5-3V8z" fill="none" stroke="currentColor" stroke-width="2"/>`,
+      desc:"Build resilient infrastructure, promote inclusive and sustainable industrialization and foster innovation."},
+    { n:10, title:"Reduced Inequalities", color:"#DD1367",
+      icon:`<path d="M6 12l3-3-3-3M18 12l-3 3 3 3M9 9h6M9 15h6" stroke="currentColor" stroke-width="2" fill="none"/>`,
+      desc:"Reduce inequality within and among countries — social, economic and political inclusion."},
+    { n:11, title:"Sustainable Cities & Communities", color:"#FD9D24",
+      icon:`<path d="M5 18V9h4v9M11 18V6h4v12M17 18v-7h2v7" stroke="currentColor" stroke-width="2" fill="none"/>`,
+      desc:"Make cities and human settlements inclusive, safe, resilient and sustainable."},
+    { n:12, title:"Responsible Consumption & Production", color:"#BF8B2E",
+      icon:`<path d="M8 12a4 4 0 018 0 4 4 0 01-8 0z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 12a7 7 0 0014 0A7 7 0 005 12z" fill="none" stroke="currentColor" stroke-width="2"/>`,
+      desc:"Ensure sustainable consumption and production patterns — circularity and waste reduction."},
+    { n:13, title:"Climate Action", color:"#3F7E44",
+      icon:`<path d="M4 15c3-6 13-6 16 0M7 12c2-3 8-3 10 0" stroke="currentColor" stroke-width="2" fill="none"/>`,
+      desc:"Take urgent action to combat climate change and its impacts (mitigation, adaptation, finance)."},
+    { n:14, title:"Life Below Water", color:"#0A97D9",
+      icon:`<path d="M3 14c3-2 6-2 9 0s6 2 9 0M5 11c2-1 4-1 6 0" stroke="currentColor" stroke-width="2" fill="none"/>`,
+      desc:"Conserve and sustainably use the oceans, seas and marine resources."},
+    { n:15, title:"Life on Land", color:"#56C02B",
+      icon:`<path d="M12 4l3 5h-2v7h-2V9H9l3-5zM5 18h14" stroke="currentColor" stroke-width="2" fill="none"/>`,
+      desc:"Protect, restore and promote sustainable use of terrestrial ecosystems and halt biodiversity loss."},
+    { n:16, title:"Peace, Justice & Strong Institutions", color:"#00689D",
+      icon:`<path d="M6 7h12l-6 5 6 5H6l6-5-6-5z" stroke="currentColor" stroke-width="2" fill="none"/>`,
+      desc:"Promote peaceful and inclusive societies, provide access to justice and build effective institutions."},
+    { n:17, title:"Partnerships for the Goals", color:"#19486A",
+      icon:`<circle cx="8" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 12h2" stroke="currentColor" stroke-width="2"/>`,
+      desc:"Strengthen the means of implementation and revitalize the global partnership for sustainable development."},
+  ];
+
+  // === Build flip cards ===
+  const sdgGrid = document.getElementById('sdgGrid');
+  function sdgIconSVG(path, color){
+    return `<svg viewBox="0 0 24 24" aria-hidden="true" style="color:#fff">${path}</svg>`;
+  }
+  SDGS.forEach(g=>{
+    const card = document.createElement('button');
+    card.className = 'sdg-card';
+    card.role = 'listitem';
+    card.type = 'button';
+    card.dataset.sdg = `SDG${g.n}`;
+    card.setAttribute('aria-pressed','false');
+    card.setAttribute('aria-label', `SDG ${g.n} ${g.title}. Press to flip for description.`);
+    card.innerHTML = `
+      <div class="sdg-inner">
+        <div class="sdg-face sdg-front" style="background:${g.color}">
+          <div style="display:grid;place-items:center;gap:6px">
+            ${sdgIconSVG(g.icon, g.color)}
+            <div class="num">${g.n}</div>
+            <div class="title" style="font-size:13px;letter-spacing:.2px;text-transform:uppercase">${g.title}</div>
+          </div>
+        </div>
+        <div class="sdg-face sdg-back">
+          <h4>SDG ${g.n}: ${g.title}</h4>
+          <p>${g.desc}</p>
+          <div class="back-actions">
+            <span class="chip" data-filter="${'SDG'+g.n}">Show items tagged SDG ${g.n}</span>
+            <span class="chip" data-flip="true">Flip back</span>
+          </div>
+        </div>
+      </div>`;
+    // flip handlers
+    const toggle = () => {
+      const on = card.getAttribute('aria-pressed') === 'true';
+      card.setAttribute('aria-pressed', on ? 'false' : 'true');
+    };
+    card.addEventListener('click', e=>{
+      // if clicking action chips on back, handle below
+      const target = e.target;
+      if(target.matches('.chip[data-filter]')) return; // handled later
+      if(target.matches('.chip[data-flip]')) { toggle(); return; }
+      toggle();
+    });
+    card.addEventListener('keydown', e=>{
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+    });
+    sdgGrid.appendChild(card);
+  });
+
+  // === Demo stories ===
+  const STORIES = [
+    { title: "Undergraduate Experience Survey 2025 Highlights",
+      summary: "Key findings informing programme improvements.",
+      sdgs: ["SDG4"], directorate: "Academic Planning" },
+    { title: "Campus Wellness Outreach",
+      summary: "Screenings and referral pathways for students.",
+      sdgs: ["SDG3"], directorate: "IRP" },
+    { title: "Recycling Month Results",
+      summary: "Operational waste diversion and awareness.",
+      sdgs: ["SDG12"], directorate: "Quality" },
+    { title: "Graduate Attributes Refresh",
+      summary: "Embedding SDGs across curricula.",
+      sdgs: ["SDG4","SDG9"], directorate: "Academic Planning" },
+    { title: "Energy Efficiency: Labs & Offices",
+      summary: "Behavioral nudges and LED retrofits across BCC.",
+      sdgs: ["SDG7","SDG12"], directorate: "Quality" },
+    { title: "Digital Skills for Youth",
+      summary: "Community training programme with local partners.",
+      sdgs: ["SDG8","SDG9","SDG17"], directorate: "IRP" },
+  ];
+
+  const feed = document.getElementById('feed');
+  const empty = document.getElementById('empty');
+
+  function render(stories){
+    feed.innerHTML = '';
+    if(!stories.length){ empty.hidden = false; return; }
+    empty.hidden = true;
+    stories.forEach(s => {
+      const el = document.createElement('article');
+      el.className = 'story';
+      el.setAttribute('role','listitem');
+      el.innerHTML = `
+        <h3>${s.title}</h3>
+        <p class="muted">${s.summary}</p>
+        <div>${s.sdgs.map(t=>`<span class="tag">${t}</span>`).join('')}
+             <span class="tag">${s.directorate}</span></div>`;
+      feed.appendChild(el);
+    });
+  }
+  render(STORIES);
+
+  // Back-side "Show items" filtering
+  sdgGrid.addEventListener('click', e=>{
+    const tagBtn = e.target.closest('.chip[data-filter]');
+    if(!tagBtn) return;
+    const tag = tagBtn.getAttribute('data-filter');
+    const filtered = STORIES.filter(s => s.sdgs.includes(tag));
+    render(filtered);
+    // set visual 'active' by pressing the matching card front
+    [...sdgGrid.children].forEach(c=>c.setAttribute('aria-pressed','false'));
+    const match = [...sdgGrid.children].find(c=>c.dataset.sdg === tag);
+    if(match) match.setAttribute('aria-pressed','true');
+  });
+
+  // Keyboard hint: Esc closes any flipped card
+  document.addEventListener('keydown', e=>{
+    if(e.key === 'Escape'){
+      [...sdgGrid.children].forEach(c=>c.setAttribute('aria-pressed','false'));
+    }
+  });
+</script>
+</body>
+</html>

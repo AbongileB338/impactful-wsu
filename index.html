@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WSU IRP — Sustainability</title>
+
+  <style>
+    :root{
+      --brand:#d3d02b;          
+      --ink:#1f1f1f;
+      --bg:#ffffff;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --soft:#f7f7fa;
+      --focus:#1a73e8;
+      --radius:14px;
+      --shadow:0 8px 30px rgba(0,0,0,.08);
+      --max:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible,button:focus-visible,input:focus-visible{
+      outline:3px solid var(--focus);outline-offset:3px;border-radius:10px
+    }
+    .container{max-width:var(--max);margin:auto;padding:0 16px}
+
+    /* ========== TOP UTILITY BAR (two tabs) ========== */
+    .utility{background:#222;color:#fff}
+    .utility .row{
+      min-height:40px;display:flex;gap:18px;align-items:center;justify-content:flex-end
+    }
+    .utility a{
+      font-size:14px;padding:8px 6px;border-radius:8px;opacity:.9;
+      transition:opacity .15s, background .15s
+    }
+    .utility a:hover{opacity:1;background:rgba(255,255,255,.12)}
+
+    /* ========== STICKY MAIN HEADER ========== */
+    header.header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+    header .row{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;min-height:78px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo-box{
+      width:46px;height:46px;border-radius:10px;background:var(--brand);display:grid;place-items:center;
+      color:#fff;font-weight:800;letter-spacing:.4px;box-shadow:var(--shadow)
+    }
+    /* TIP: swap the DIV above with your real logo:
+       <img src="assets/wsu-logo.png" alt="Walter Sisulu University" class="logo-img">
+       and add .logo-img {width:120px;height:auto} */
+    .brand .titles{line-height:1.1}
+    .brand .wsu{font-weight:800}
+    .brand .unit{display:block;color:var(--muted);font-size:12px;font-weight:600}
+
+    nav.primary{display:flex;justify-content:center}
+    .menu{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+    .menu a{
+      padding:10px 12px;border-radius:12px;font-weight:700;transition:background .15s, transform .06s
+    }
+    .menu a:hover{background:var(--soft)}
+    .menu a.active{background:var(--brand);color:#fff}
+
+    /* search + hamburger */
+    .actions{display:flex;align-items:center;gap:10px}
+    .search{
+      display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:999px;padding:8px 12px;min-width:260px
+    }
+    .search .icon{width:18px;height:18px}
+    .search input{border:none;background:transparent;outline:none;width:100%;font-size:14px}
+    .btn{border:none;background:var(--brand);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+    .hamburger{display:none;background:transparent;border:none}
+    .hamburger span{display:block;width:22px;height:2px;background:#333;border-radius:2px;margin:5px 0}
+
+    /* ========== MOBILE NAV DRAWER ========== */
+    .drawer{position:fixed;inset:0 0 0 auto;width:min(92vw,360px);background:#fff;transform:translateX(100%);
+      transition:transform .25s;box-shadow:-24px 0 60px rgba(0,0,0,.25);z-index:70}
+    .drawer.open{transform:none}
+    .drawer header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+    .drawer .links{display:flex;flex-direction:column;padding:8px}
+    .drawer .links a{padding:12px 14px;border-radius:10px}
+    .drawer .links a:hover{background:var(--soft)}
+
+    /* ========== BREADCRUMB + HERO ========== */
+    .breadcrumb{background:#fff;border-bottom:1px solid var(--line);font-size:14px}
+    .breadcrumb .row{min-height:44px;display:flex;align-items:center;gap:6px}
+    .breadcrumb a{color:#444}
+    .breadcrumb a:hover{text-decoration:underline}
+
+    .hero{background:#4c4c51;color:#fff;padding:70px 0 96px}
+    .hero .kicker{display:block;font-size:14px;opacity:.9;margin-bottom:8px}
+    .hero h1{margin:0;font-size:clamp(28px,5vw,54px);font-weight:900}
+
+    /* ========== CONTENT SECTIONS (placeholders) ========== */
+    main{padding:32px 0 80px}
+    .section{padding:28px 0;border-bottom:1px solid var(--line)}
+    .section h2{margin:0 0 8px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+    .card p{margin:8px 0 0;color:#4b5563}
+
+    /* ========== FOOTER ========== */
+    footer{background:#101012;color:#e5e7eb;margin-top:40px}
+    footer .top{padding:36px 0;border-bottom:1px solid #2b2b31}
+    .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:18px}
+    .foot-brand{display:flex;align-items:flex-start;gap:12px}
+    .foot-logo{width:44px;height:44px;border-radius:10px;background:var(--brand);display:grid;place-items:center;font-weight:800}
+    footer h4{margin:0 0 10px}
+    footer a{color:#cbd5e1}
+    footer a:hover{color:#fff;text-decoration:underline}
+    footer .bottom{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:14px;color:#a1a1aa}
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 980px){
+      nav.primary{display:none}
+      .hamburger{display:block}
+      .search{min-width:180px}
+      .cards{grid-template-columns:1fr 1fr}
+      .foot-grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 600px){
+      .cards{grid-template-columns:1fr}
+      .foot-grid{grid-template-columns:1fr}
+    }
+
+    /* accessibility helpers */
+    .skip{position:absolute;left:-9999px;top:auto}
+    .skip:focus{left:12px;top:12px;background:#fff;border:2px solid var(--focus);padding:10px 12px;border-radius:10px;z-index:999}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== Top utility bar (two tabs that link to other pages) ===== -->
+  <div class="utility">
+    <div class="container">
+      <div class="row" aria-label="Top utility links">
+        <a href="#" title="Sustainability &amp; Resilience 2030">Sustainability &amp; Resilience 2030</a>
+        <a href="#" title="Sustainable Development Goal 3">Sustainable Development Goals</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Sticky main header ===== -->
+  <header class="header" role="banner">
+    <div class="container">
+      <div class="row">
+        <!-- brand -->
+        <div class="brand">
+          <!-- Replace with your real logo image if you have it -->
+          <div class="logo-box" aria-hidden="true">WSU</div>
+          <div class="titles">
+            <div class="wsu">Walter Sisulu University</div>
+            <span class="unit">Institutional Research &amp; Planning</span>
+          </div>
+        </div>
+
+        <!-- primary nav -->
+        <nav class="primary" aria-label="Primary">
+          <div class="menu">
+            <a href="#" class="active">Sustainability</a>
+            <a href="#">SDGs</a>
+            <a href="#">Projects</a>
+            <a href="#">Reports</a>
+            <a href="#">Get Involved</a>
+          </div>
+        </nav>
+
+        <!-- search + hamburger -->
+        <div class="actions">
+          <button class="hamburger" aria-label="Open menu" aria-controls="mobile-drawer" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+          <label class="search" aria-label="Search the IRP site">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 21l-4.3-4.3m1.3-4.2a7 7 0 11-14 0 7 7 0 0114 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="search" placeholder="Search IRP Sustainability…" />
+          </label>
+          <button class="btn">Search</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Mobile drawer ===== -->
+  <aside id="mobile-drawer" class="drawer" aria-hidden="true" aria-label="Mobile menu">
+    <header>
+      <strong>Menu</strong>
+      <button id="close-drawer" class="btn" style="padding:6px 10px;border-radius:10px;background:#eee;color:#111">Close</button>
+    </header>
+    <nav class="links" aria-label="Mobile Primary">
+      <a href="#" class="active">Sustainability</a>
+      <a href="#">SDGs</a>
+      <a href="#">Projects</a>
+      <a href="#">Reports</a>
+      <a href="#">Get Involved</a>
+      <hr />
+      <a href="#">Sustainability &amp; Resilience 2030</a>
+      <a href="#">Sustainable Development Goals </a>
+    </nav>
+  </aside>
+
+  <!-- ===== Breadcrumb & Hero like your reference ===== -->
+  <div class="breadcrumb">
+    <div class="container">
+      <div class="row">
+        <a href="#">WSU</a> › <a href="#">IRP</a> › <a href="#">Sustainability</a> › SDGs 2030
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container">
+      <span class="kicker">Sustainable Development Goal 3</span>
+       <h1>An Impactful Walter Sisulu University</h1>
+      <h1>Sustainable Development Goals 2030</h1>
+    </div>
+  </section>
+
+  <!-- ===== Main content placeholders (you can replace with your sections) ===== -->
+  <main id="main" class="container">
+    <section class="section">
+      <h2>Featured Projects</h2>
+      <p class="muted">Showcase IRP sustainability initiatives, targets and impact stats here.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Undergraduate Expirience Survey</h3>
+          <p>Baseline energy &amp; water indicators across campuses.</p>
+        </article>
+        <article class="card">
+          <h3>Community Health (SDG 3)</h3>
+          <p>Student wellness and access initiatives aligned to SDG 3.</p>
+        </article>
+        <article class="card">
+          <h3>Waste &amp; Recycling</h3>
+          <p>Operational recycling rates and reduction roadmap.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Latest Reports</h2>
+      <ul>
+        <li><a href="#">IRP Sustainability Annual Report 2025</a></li>
+        <li><a href="#">SDGs Progress Dashboard — Q3</a></li>
+        <li><a href="#">Health &amp; Wellbeing Survey Highlights</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer role="contentinfo">
+    <div class="top">
+      <div class="container">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">
+              <div class="foot-logo" aria-hidden="true">WSU</div>
+              <div>
+                <h4>Walter Sisulu University</h4>
+                <div>Institutional Research &amp; Planning — Sustainability</div>
+              </div>
+            </div>
+            <p style="color:#cbd5e1;margin:12px 0 0;max-width:46ch">
+              Advancing evidence-based decisions for a resilient, sustainable Institutiona Research and Planning  aligned to the world wide SDGs.
+            </p>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <nav>
+              <a href="#">Sustainability</a><br/>
+              <a href="#">SDGs</a><br/>
+              <a href="#">Projects</a><br/>
+              <a href="#">Reports</a>
+            </nav>
+          </div>
+          <div>
+            <h4>Get Involved</h4>
+            <nav>
+              <a href="#">Student Clubs</a><br/>
+              <a href="#">Volunteer</a><br/>
+              <a href="#">Partnerships</a>
+            </nav>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <nav>
+              <a href="#">irp@wsu.ac.za</a><br/>
+              <a href="#">+27 (0)43 xxx xxxx</a><br/>
+              <a href="#">Directions</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="container">
+        <div class="bottom">
+          <div>© 2025 Walter Sisulu University — IRP</div>
+          <div><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Accessibility</a></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile drawer behaviour
+    const hamburger = document.querySelector('.hamburger');
+    const drawer = document.getElementById('mobile-drawer');
+    const closeBtn = document.getElementById('close-drawer');
+
+    const openDrawer = () => {
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden','false');
+      hamburger.setAttribute('aria-expanded','true');
+    }
+    const closeDrawer = () => {
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden','true');
+      hamburger.setAttribute('aria-expanded','false');
+    }
+
+    if(hamburger){ hamburger.addEventListener('click', openDrawer); }
+    if(closeBtn){ closeBtn.addEventListener('click', closeDrawer); }
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') closeDrawer(); });
+  </script>
+</body>
+</html>
